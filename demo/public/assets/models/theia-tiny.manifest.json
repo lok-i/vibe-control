@@ -1,0 +1,32 @@
+{
+  "schema": "vision.onnx.v1",
+  "tag": "theia-tiny",
+  "hf_id": "theaiinstitute/theia-tiny-patch16-224-cddsv",
+  "input": {
+    "name": "image_bgr_hwc",
+    "height": 63,
+    "width": 112,
+    "layout": "bgr_hwc_uint8"
+  },
+  "patch": {
+    "size": 16,
+    "grid_h": 3,
+    "grid_w": 7
+  },
+  "outputs": {
+    "patch_tokens": {
+      "num": 21,
+      "dim": 192
+    },
+    "cls_token": {
+      "dim": 192
+    }
+  },
+  "compute_dtype": "fp32",
+  "opset": 18,
+  "versions": {
+    "vibe": "efecd13",
+    "torch": "2.12.1+cu130",
+    "transformers": "4.57.6"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "vibe-control",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "npm run build --prefix demo",
+    "test": "npm run test --prefix demo"
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#222326" />
+    <title>ViBe Repose Demo</title>
+  </head>
+  <body>
+    <main id="demo" class="demo" aria-label="ViBe Repose demo">
+      <div id="viewport" class="viewport">
+        <div id="viewer" class="viewer" aria-label="Third-person MuJoCo viewer"></div>
+
+        <section class="attention" aria-label="Head-camera attention">
+          <canvas id="attention-canvas" width="336" height="189"></canvas>
+        </section>
+
+        <div class="utility-controls" aria-label="Simulation controls">
+          <button id="pause" type="button" aria-label="Play simulation" title="Play">▶</button>
+          <button id="reset" type="button" aria-label="Reset simulation" title="Reset">↻</button>
+          <button id="camera-reset" type="button" aria-label="Reset camera" title="Reset camera">⌖</button>
+          <button id="fullscreen" type="button" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+        </div>
+
+        <section id="boot" class="boot" aria-live="polite">
+          <p class="eyebrow">ViBe · Repose</p>
+          <h1>Run the policy locally</h1>
+          <p id="boot-detail">MuJoCo physics, visual policy, and planner execute in this browser.</p>
+          <button id="start" type="button">Start demo</button>
+          <div id="boot-progress" class="boot-progress" hidden>
+            <span id="boot-progress-bar"></span>
+          </div>
+        </section>
+
+        <div id="error" class="error" role="alert" hidden></div>
+        <div id="pause-overlay" class="pause-overlay" role="status" hidden>
+          Paused, press play or select a target
+        </div>
+        <div id="solved-toast" class="solved-toast" role="status" hidden>
+          <span aria-hidden="true">✓</span>
+          Solved
+        </div>
+      </div>
+
+      <div id="activity" class="activity" data-state="ready" aria-live="polite">
+        <span class="activity-pulse" aria-hidden="true"></span>
+        <span id="activity-text">Ready</span>
+      </div>
+
+      <section class="status" aria-label="Planner state">
+        <div><span>Sees</span><strong id="sees">—</strong></div>
+        <div><span>Target</span><strong id="target">blue</strong></div>
+        <div><span>Clip</span><strong id="clip">—</strong></div>
+        <div><span>Mode</span><strong id="mode">idle</strong></div>
+      </section>
+
+      <section class="target-picker" aria-label="Select target color">
+        <span class="picker-label">Select</span>
+        <div id="color-buttons" class="color-buttons"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

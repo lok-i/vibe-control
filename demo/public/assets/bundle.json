@@ -1,0 +1,316 @@
+{
+  "schema": "vibe.repose.web-bundle.v1",
+  "bytes": 175681991,
+  "files": [
+    {
+      "path": "models/policy.manifest.json",
+      "bytes": 9223,
+      "sha256": "1453e032561f2be700b2a6ced97f5858a76338a2aae515ae5ff5caf0519b9a32"
+    },
+    {
+      "path": "models/policy.onnx",
+      "bytes": 59145237,
+      "sha256": "6f8df52ae99ec6d2af98a8f5f2047b4cdcdef3b2cefb4c12174dc493f02fc318"
+    },
+    {
+      "path": "models/theia-tiny.manifest.json",
+      "bytes": 563,
+      "sha256": "81e62f187abf8fa6898a2cea370080f53964123842e03f70b051b28e898e0172"
+    },
+    {
+      "path": "models/theia-tiny.onnx",
+      "bytes": 22305423,
+      "sha256": "4214c2db794ba53418cbb202f8269e4d92e88e16a32e88737b76854684dc23a1"
+    },
+    {
+      "path": "planner/planner-table.json",
+      "bytes": 39379,
+      "sha256": "b1d3cae7f13cdc6498f737eeb8ba199275f2069c8b16a9b0691c8f0ac859a2d7"
+    },
+    {
+      "path": "planner/planner-v7_1.json",
+      "bytes": 1952,
+      "sha256": "3809ba6bce9f46c90152efa08244fd26af553f12f2ebfe874da6601bdb33c64a"
+    },
+    {
+      "path": "references/contact.bin",
+      "bytes": 238224,
+      "sha256": "5bce5b86b4b7cc4c3cd26659552c815488a5b0a51e8e2b11746714b2e88c4833"
+    },
+    {
+      "path": "references/joint_pos.bin",
+      "bytes": 2302832,
+      "sha256": "1c0702a76daaf902616fc617d189cb610af3ab03d9cef20962b9882fa3569241"
+    },
+    {
+      "path": "references/joint_vel.bin",
+      "bytes": 2302832,
+      "sha256": "f648efb2e06806461ab134c9c75158e6373c8dfb03b031f46f60b6e469be1e63"
+    },
+    {
+      "path": "references/object_ang_vel.bin",
+      "bytes": 238224,
+      "sha256": "3e3843b017fcf7c8d06a996e7f196994db6ed372aec30bde37f23150b8f7f1bd"
+    },
+    {
+      "path": "references/object_lin_vel.bin",
+      "bytes": 238224,
+      "sha256": "81ef8c9097d4fbd3b798a6cc35693ef5f6565c0447d7f427d32603531363e50c"
+    },
+    {
+      "path": "references/object_pos.bin",
+      "bytes": 238224,
+      "sha256": "d33df7eefa6c937616016c6a345ea961fceb1403915effcadafdf5e45347d926"
+    },
+    {
+      "path": "references/object_quat.bin",
+      "bytes": 317632,
+      "sha256": "a98c8195e8cc43b497281364afffcba93b0da9a51ae624f4e35e46253dbe1ace"
+    },
+    {
+      "path": "references/pelvis_ang_vel.bin",
+      "bytes": 238224,
+      "sha256": "36605d30b0560eff3c4c4fe3ce26f85ab33828368e322a67f36d6fabe97aa12c"
+    },
+    {
+      "path": "references/pelvis_lin_vel.bin",
+      "bytes": 238224,
+      "sha256": "ddca15a9f414028c7b4673a467e667d5e765ca83c87249ca8524d453cd5655e7"
+    },
+    {
+      "path": "references/pelvis_quat.bin",
+      "bytes": 317632,
+      "sha256": "f3fd948b5e3f6fa6ad74d0d2597882ef71d70d5d4c69a8d9e90393ba22e8d354"
+    },
+    {
+      "path": "references/references.json",
+      "bytes": 5211,
+      "sha256": "cd400983d24c8300b20f5d6aa23e9be745dff0d10b4d92350fec18c6fc50f360"
+    },
+    {
+      "path": "runtime/ort/ort-wasm-simd-threaded.asyncify.mjs",
+      "bytes": 51407,
+      "sha256": "5d25483158d53d8f34d0e9c06a654d56c8dca4ebdf370ea0982ef11315a00e0e"
+    },
+    {
+      "path": "runtime/ort/ort-wasm-simd-threaded.asyncify.wasm",
+      "bytes": 25749873,
+      "sha256": "503d17cb7411b79781b9fad1cf0978f03cf06b050c7d399c730e914f473bf549"
+    },
+    {
+      "path": "runtime/ort/ort-wasm-simd-threaded.jsep.mjs",
+      "bytes": 46676,
+      "sha256": "3d68fa7af88c48894d4b0c8629de12018ab73b77519bc0b05dc8d908ad82749f"
+    },
+    {
+      "path": "runtime/ort/ort-wasm-simd-threaded.jsep.wasm",
+      "bytes": 27797172,
+      "sha256": "db816fadbab47a755170c08f933961e231412ac17f5981f9a62e519708a44dea"
+    },
+    {
+      "path": "runtime/ort/ort-wasm-simd-threaded.mjs",
+      "bytes": 24218,
+      "sha256": "5a15f1fd086b3f6c2baf1f35105b8f502653b567e165cef80028870b39748747"
+    },
+    {
+      "path": "runtime/ort/ort-wasm-simd-threaded.wasm",
+      "bytes": 13961845,
+      "sha256": "ec8580a9d7b9476ceee52e10a7f94124e4dc71a019d666ed6d4726697c109a4d"
+    },
+    {
+      "path": "scene/g1.xml",
+      "bytes": 31521,
+      "sha256": "0c707e255d7783582af7ef8e2ce1ecc68f5379383916c8590e4281411ace569a"
+    },
+    {
+      "path": "scene/meshes/head_link.STL",
+      "bytes": 932784,
+      "sha256": "005fb67fbd3eff94aa8bf4a6e83238174e9f91b6721f7111594322f223724411"
+    },
+    {
+      "path": "scene/meshes/left_ankle_pitch_link.STL",
+      "bytes": 71184,
+      "sha256": "d49e3abc6f5b12e532062cd575b87b5ef40cd2a3fc18f54a1ca5bba4f773d51d"
+    },
+    {
+      "path": "scene/meshes/left_ankle_roll_link.STL",
+      "bytes": 653384,
+      "sha256": "c4092af943141d4d9f74232f3cfa345afc6565f46a077793b8ae0e68b39dc33f"
+    },
+    {
+      "path": "scene/meshes/left_elbow_link.STL",
+      "bytes": 88784,
+      "sha256": "fa752198accd104d5c4c3a01382e45165b944fbbc5acce085059223324e5bed3"
+    },
+    {
+      "path": "scene/meshes/left_flat_hand.stl",
+      "bytes": 86584,
+      "sha256": "238703413593a85031e1f2fd4a48c8e2297e6cfd30666d15849d25e68f308349"
+    },
+    {
+      "path": "scene/meshes/left_hip_pitch_link.STL",
+      "bytes": 181684,
+      "sha256": "4725168105ee768ee31638ef22b53f6be2d7641bfd7cfefe803488d884776fa4"
+    },
+    {
+      "path": "scene/meshes/left_hip_roll_link.STL",
+      "bytes": 192184,
+      "sha256": "91f25922ee8a7c3152790051bebad17b4d9cd243569c38fe340285ff93a97acf"
+    },
+    {
+      "path": "scene/meshes/left_hip_yaw_link.STL",
+      "bytes": 296284,
+      "sha256": "a16d88aa6ddac8083aa7ad55ed317bea44b1fa003d314fba88965b7ed0f3b55b"
+    },
+    {
+      "path": "scene/meshes/left_knee_link.STL",
+      "bytes": 854884,
+      "sha256": "8d92b9e3d3a636761150bb8025e32514c4602b91c7028d523ee42b3e632de477"
+    },
+    {
+      "path": "scene/meshes/left_rubber_hand.STL",
+      "bytes": 2287484,
+      "sha256": "cff2221a690fa69303f61fce68f2d155c1517b52efb6ca9262dd56e0bc6e70fe"
+    },
+    {
+      "path": "scene/meshes/left_shoulder_pitch_link.STL",
+      "bytes": 176784,
+      "sha256": "f0d1cfd02fcf0d42f95e678eeca33da3afbcc366ffba5c052847773ec4f31d52"
+    },
+    {
+      "path": "scene/meshes/left_shoulder_roll_link.STL",
+      "bytes": 400284,
+      "sha256": "fb9df21687773522598dc384f1a2945c7519f11cbc8bd372a49170316d6eee88"
+    },
+    {
+      "path": "scene/meshes/left_shoulder_yaw_link.STL",
+      "bytes": 249184,
+      "sha256": "1aa97e9748e924336567992181f78c7cd0652fd52a4afcca3df6b2ef6f9e712e"
+    },
+    {
+      "path": "scene/meshes/left_wrist_pitch_link.STL",
+      "bytes": 85984,
+      "sha256": "b251d8e05047f695d0f536cd78c11973cfa4e78d08cfe82759336cc3471de3a9"
+    },
+    {
+      "path": "scene/meshes/left_wrist_roll_link.STL",
+      "bytes": 356184,
+      "sha256": "edc387c9a0ba8c2237e9b296d32531426fabeb6f53e58df45c76106bca74148c"
+    },
+    {
+      "path": "scene/meshes/left_wrist_yaw_link.STL",
+      "bytes": 318684,
+      "sha256": "83f8fb3a726bf9613d65dd14f0f447cb918c3c95b3938042a0c9c09749267d3b"
+    },
+    {
+      "path": "scene/meshes/logo_link.STL",
+      "bytes": 243384,
+      "sha256": "8571a0a19bc4916fa55f91449f51d5fdefd751000054865a842449429d5f155b"
+    },
+    {
+      "path": "scene/meshes/pelvis.STL",
+      "bytes": 1060884,
+      "sha256": "5ba6bbc888e630550140d3c26763f10206da8c8bd30ed886b8ede41c61f57a31"
+    },
+    {
+      "path": "scene/meshes/pelvis_contour_link.STL",
+      "bytes": 1805184,
+      "sha256": "5cc5c2c7a312329e3feeb2b03d3fc09fc29705bd01864f6767e51be959662420"
+    },
+    {
+      "path": "scene/meshes/right_ankle_pitch_link.STL",
+      "bytes": 71184,
+      "sha256": "15be426539ec1be70246d4d82a168806db64a41301af8b35c197a33348c787a9"
+    },
+    {
+      "path": "scene/meshes/right_ankle_roll_link.STL",
+      "bytes": 653784,
+      "sha256": "4b66222ea56653e627711b56d0a8949b4920da5df091da0ceb343f54e884e3a5"
+    },
+    {
+      "path": "scene/meshes/right_elbow_link.STL",
+      "bytes": 88784,
+      "sha256": "1be925d7aa268bb8fddf5362b9173066890c7d32092c05638608126e59d1e2ab"
+    },
+    {
+      "path": "scene/meshes/right_flat_hand.stl",
+      "bytes": 86584,
+      "sha256": "3a1d600512d1e17a94e30641f23cdc0014ddc9ef57e6c608bf04ea722193c61e"
+    },
+    {
+      "path": "scene/meshes/right_hip_pitch_link.STL",
+      "bytes": 181284,
+      "sha256": "e4f3c99d7f4a7d34eadbef9461fc66e3486cb5442db1ec50c86317d459f1a9c6"
+    },
+    {
+      "path": "scene/meshes/right_hip_roll_link.STL",
+      "bytes": 192684,
+      "sha256": "4c254ef66a356f492947f360dd931965477b631e3fcc841f91ccc46d945d54f6"
+    },
+    {
+      "path": "scene/meshes/right_hip_yaw_link.STL",
+      "bytes": 296284,
+      "sha256": "e479c2936ca2057e9eb2f7dff6c189b7419d7b8484dea0b298cbb36a2a6aa668"
+    },
+    {
+      "path": "scene/meshes/right_knee_link.STL",
+      "bytes": 852284,
+      "sha256": "63c4008449c9bbe701a6e2b557b7a252e90cf3a5abcf54cee46862b9a69f8ec8"
+    },
+    {
+      "path": "scene/meshes/right_rubber_hand.STL",
+      "bytes": 2192684,
+      "sha256": "99533b778bca6246144fa511bb9d4e555e075c641f2a0251e04372869cd99d67"
+    },
+    {
+      "path": "scene/meshes/right_shoulder_pitch_link.STL",
+      "bytes": 176784,
+      "sha256": "24cdb387e0128dfe602770a81c56cdce3a0181d34d039a11d1aaf8819b7b8c02"
+    },
+    {
+      "path": "scene/meshes/right_shoulder_roll_link.STL",
+      "bytes": 401884,
+      "sha256": "962b97c48f9ce9e8399f45dd9522e0865d19aa9fd299406b2d475a8fc4a53e81"
+    },
+    {
+      "path": "scene/meshes/right_shoulder_yaw_link.STL",
+      "bytes": 249984,
+      "sha256": "a0b76489271da0c72461a344c9ffb0f0c6e64f019ea5014c1624886c442a2fe5"
+    },
+    {
+      "path": "scene/meshes/right_wrist_pitch_link.STL",
+      "bytes": 79584,
+      "sha256": "d22f8f3b3127f15a63e5be1ee273cd5075786c3142f1c3d9f76cbf43d2a26477"
+    },
+    {
+      "path": "scene/meshes/right_wrist_roll_link.STL",
+      "bytes": 356084,
+      "sha256": "a7ee9212ff5b94d6cb7f52bb1bbf3f352194d5b598acff74f4c77d340c5b344f"
+    },
+    {
+      "path": "scene/meshes/right_wrist_yaw_link.STL",
+      "bytes": 341484,
+      "sha256": "bc9dece2d12509707e0057ba2e48df8f3d56db0c79410212963a25e8a50f61a6"
+    },
+    {
+      "path": "scene/meshes/torso_link_rev_1_0.STL",
+      "bytes": 2570584,
+      "sha256": "11ddb46f2098efbbd8816b1d65893632d8e78be936376c7cdcd6771899ccc723"
+    },
+    {
+      "path": "scene/meshes/waist_roll_link_rev_1_0.STL",
+      "bytes": 85884,
+      "sha256": "b67c347a05abc3e8ddae600d98a082bee273bb39f8e651647708b0a7140a8a97"
+    },
+    {
+      "path": "scene/meshes/waist_yaw_link_rev_1_0.STL",
+      "bytes": 619984,
+      "sha256": "ec6db442b11f25eed898b5add07940c85d804f300de24dcbd264ccd8be7d554c"
+    },
+    {
+      "path": "scene/scene.xml",
+      "bytes": 2411,
+      "sha256": "1469921e4954513b1ad3e549971550996ccc2f626dcb21e0d34c178848fd091b"
+    }
+  ]
+}
