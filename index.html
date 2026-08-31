@@ -69,6 +69,267 @@
     </div>
   </section>
 
+  <section id="overview" class="section overview-section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-2">TL;DR</h2>
+          <p class="overview-copy">
+            ViBe connects visual perception with humanoid control, allowing agents to adapt their behavior to
+            task-relevant cues across diverse environments.
+          </p>
+        </div>
+      </div>
+
+      <div class="summary-video-placeholder placeholder-media" aria-label="Summary video coming soon">
+        <span class="placeholder-label">
+          <span class="icon" aria-hidden="true"><i class="fa-solid fa-circle-play"></i></span>
+          Summary video coming soon
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section id="rollouts" class="section rollout-section">
+    <div class="container rollout-container">
+      <div class="columns is-centered has-text-centered rollout-heading">
+        <div class="column is-four-fifths">
+          <h2 class="title is-2">Simulation Rollouts</h2>
+          <p class="section-copy">
+            Attention maps are shown as insets over their corresponding third-person rollouts.
+          </p>
+        </div>
+      </div>
+
+      <div class="rollout-carousel" role="region" aria-roledescription="carousel"
+        aria-label="Simulation rollout videos">
+        <button class="carousel-button carousel-button-previous" type="button"
+          aria-label="Show previous rollout">
+          <span class="icon" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
+        </button>
+
+        <div class="rollout-viewport" tabindex="0">
+          <div class="rollout-strip">
+            <figure class="rollout-card">
+              <figcaption>Repose</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/rollouts/repose.webp"
+                aria-label="Repose simulation rollout with attention map inset">
+                <source src="./media/videos/rollouts/repose.mp4" type="video/mp4">
+              </video>
+            </figure>
+
+            <figure class="rollout-card">
+              <figcaption>Parkour</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/rollouts/omre.webp"
+                aria-label="Parkour simulation rollout with attention map inset">
+                <source src="./media/videos/rollouts/omre.mp4" type="video/mp4">
+              </video>
+            </figure>
+
+            <figure class="rollout-card">
+              <figcaption>Dodge</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/rollouts/dodge.webp"
+                aria-label="Dodge simulation rollout with attention map inset">
+                <source src="./media/videos/rollouts/dodge.mp4" type="video/mp4">
+              </video>
+            </figure>
+
+            <figure class="rollout-card">
+              <figcaption>Walk</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/rollouts/grail.webp"
+                aria-label="Walk simulation rollout with attention map inset">
+                <source src="./media/videos/rollouts/grail.mp4" type="video/mp4">
+              </video>
+            </figure>
+
+            <figure class="rollout-card">
+              <figcaption>Omni-Object Loco-Manipulation</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/rollouts/uolm.webp"
+                aria-label="Omni-Object Loco-Manipulation simulation rollout with attention map inset">
+                <source src="./media/videos/rollouts/uolm.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+        </div>
+
+        <button class="carousel-button carousel-button-next" type="button"
+          aria-label="Show next rollout">
+          <span class="icon" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+        </button>
+
+        <div class="carousel-status">
+          <div class="carousel-dots" aria-label="Choose rollout position"></div>
+          <span class="carousel-count" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="environment-constraints" class="section adaptation-section">
+    <div class="container is-max-desktop">
+      <div class="has-text-centered">
+        <h2 class="title is-2">Adapt to Environment Constraints</h2>
+      </div>
+
+      <div class="adaptation-video-stack">
+        <figure class="adaptation-video">
+          <figcaption>Parkour</figcaption>
+          <video autoplay muted loop playsinline controls preload="metadata"
+            poster="./media/images/environment-constraints/parkour-indoor-comparison.webp"
+            aria-label="Parkour indoor environment comparison">
+            <source src="./media/videos/environment-constraints/parkour-indoor-comparison.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="adaptation-video">
+          <figcaption>Walk</figcaption>
+          <video autoplay muted loop playsinline controls preload="metadata"
+            poster="./media/images/environment-constraints/walk-indoor-comparison.webp"
+            aria-label="Walk indoor environment comparison">
+            <source src="./media/videos/environment-constraints/walk-indoor-comparison.mp4" type="video/mp4">
+          </video>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="external-dynamics" class="section adaptation-section adaptation-section-alt">
+    <div class="container rollout-container">
+      <div class="has-text-centered">
+        <h2 class="title is-2">Adapt to External Dynamics</h2>
+      </div>
+
+      <div class="rollout-carousel adaptation-carousel" role="region" aria-roledescription="carousel"
+        aria-label="External dynamics videos">
+        <button class="carousel-button carousel-button-previous" type="button"
+          aria-label="Show previous external dynamics result">
+          <span class="icon" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
+        </button>
+
+        <div class="rollout-viewport" tabindex="0">
+          <div class="rollout-strip">
+            <figure class="rollout-card">
+              <figcaption>Repose</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/external-dynamics/repose.webp"
+                aria-label="Repose under external dynamics">
+                <source src="./media/videos/external-dynamics/repose.mp4" type="video/mp4">
+              </video>
+            </figure>
+
+            <figure class="rollout-card">
+              <figcaption>Suitcase</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/external-dynamics/suitcase.webp"
+                aria-label="Suitcase manipulation under external dynamics">
+                <source src="./media/videos/external-dynamics/suitcase.mp4" type="video/mp4">
+              </video>
+            </figure>
+
+            <figure class="rollout-card">
+              <figcaption>Dodge</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/external-dynamics/dodge.webp"
+                aria-label="Dodge under external dynamics">
+                <source src="./media/videos/external-dynamics/dodge.mp4" type="video/mp4">
+              </video>
+            </figure>
+
+            <figure class="rollout-card">
+              <figcaption>Trash Can</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/external-dynamics/trash-can.webp"
+                aria-label="Trash can manipulation under external dynamics">
+                <source src="./media/videos/external-dynamics/trash-can.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+        </div>
+
+        <button class="carousel-button carousel-button-next" type="button"
+          aria-label="Show next external dynamics result">
+          <span class="icon" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+        </button>
+
+        <div class="carousel-status">
+          <div class="carousel-dots" aria-label="Choose external dynamics position"></div>
+          <span class="carousel-count" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visual-robustness" class="section adaptation-section">
+    <div class="container rollout-container">
+      <div class="has-text-centered">
+        <h2 class="title is-2">Visual Robustness</h2>
+      </div>
+
+      <div class="rollout-carousel adaptation-carousel" role="region" aria-roledescription="carousel"
+        aria-label="Visual robustness videos">
+        <button class="carousel-button carousel-button-previous" type="button"
+          aria-label="Show previous visual robustness result">
+          <span class="icon" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
+        </button>
+
+        <div class="rollout-viewport" tabindex="0">
+          <div class="rollout-strip">
+            <figure class="rollout-card">
+              <figcaption>Parkour — Outdoor</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/visually-robust/parkour-outdoor.webp"
+                aria-label="Parkour outdoors for visual robustness">
+                <source src="./media/videos/visually-robust/parkour-outdoor.mp4" type="video/mp4">
+              </video>
+            </figure>
+
+            <figure class="rollout-card">
+              <figcaption>Repose — Disco Lighting</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/visually-robust/repose-disco.webp"
+                aria-label="Repose under disco lighting for visual robustness">
+                <source src="./media/videos/visually-robust/repose-disco.mp4" type="video/mp4">
+              </video>
+            </figure>
+
+            <figure class="rollout-card">
+              <figcaption>Walk — Outdoor</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/visually-robust/walk-outdoor.webp"
+                aria-label="Walk outdoors for visual robustness">
+                <source src="./media/videos/visually-robust/walk-outdoor.mp4" type="video/mp4">
+              </video>
+            </figure>
+
+            <figure class="rollout-card">
+              <figcaption>Repose — Low Light</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/visually-robust/repose-dark.webp"
+                aria-label="Repose under low light for visual robustness">
+                <source src="./media/videos/visually-robust/repose-dark.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+        </div>
+
+        <button class="carousel-button carousel-button-next" type="button"
+          aria-label="Show next visual robustness result">
+          <span class="icon" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+        </button>
+
+        <div class="carousel-status">
+          <div class="carousel-dots" aria-label="Choose visual robustness position"></div>
+          <span class="carousel-count" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="demo" class="section">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
@@ -107,6 +368,7 @@
       </div>
     </div>
   </footer>
+  <script src="./script.js"></script>
 </body>
 
 </html>
