@@ -69,20 +69,14 @@
     </div>
   </section>
 
-  <section id="demo" class="section demo-section">
+  <section id="supplementary-video" class="section supplementary-video-section">
     <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-2">Interactive Demo: Repose</h2>
-        </div>
+      <div class="summary-video-placeholder placeholder-media" aria-label="Summary video coming soon">
+        <span class="placeholder-label">
+          <span class="icon" aria-hidden="true"><i class="fa-solid fa-circle-play"></i></span>
+          Summary video coming soon
+        </span>
       </div>
-      <iframe
-        class="live-demo-frame"
-        src="./demo/dist/index.html"
-        title="Interactive ViBe Repose demo"
-        allow="fullscreen"
-        allowfullscreen
-      ></iframe>
     </div>
   </section>
 
@@ -96,22 +90,6 @@
             task-relevant cues across diverse environments.
           </p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="supplementary-video" class="section supplementary-video-section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-2">Supplementary Video</h2>
-        </div>
-      </div>
-      <div class="summary-video-placeholder placeholder-media" aria-label="Summary video coming soon">
-        <span class="placeholder-label">
-          <span class="icon" aria-hidden="true"><i class="fa-solid fa-circle-play"></i></span>
-          Summary video coming soon
-        </span>
       </div>
     </div>
   </section>
@@ -196,7 +174,7 @@
     </div>
   </section>
 
-  <section id="environment-constraints" class="section adaptation-section">
+  <section id="environment-constraints" class="section adaptation-section adaptation-section-alt">
     <div class="container is-max-desktop">
       <div class="has-text-centered">
         <h2 class="title is-2">Adapt to Environment Constraints</h2>
@@ -224,7 +202,7 @@
     </div>
   </section>
 
-  <section id="external-dynamics" class="section adaptation-section adaptation-section-alt">
+  <section id="external-dynamics" class="section adaptation-section">
     <div class="container rollout-container">
       <div class="has-text-centered">
         <h2 class="title is-2">Adapt to External Dynamics</h2>
@@ -290,7 +268,7 @@
     </div>
   </section>
 
-  <section id="visual-robustness" class="section adaptation-section">
+  <section id="visual-robustness" class="section adaptation-section adaptation-section-alt">
     <div class="container rollout-container">
       <div class="has-text-centered">
         <h2 class="title is-2">Visual Robustness</h2>
@@ -353,6 +331,108 @@
           <span class="carousel-count" aria-live="polite"></span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="repose-planner" class="section adaptation-section">
+    <div class="container rollout-container">
+      <div class="has-text-centered">
+        <h2 class="title is-2">Repose with a Planner</h2>
+      </div>
+
+      <div class="rollout-carousel adaptation-carousel" role="region" aria-roledescription="carousel"
+        aria-label="Repose with a planner videos">
+        <button class="carousel-button carousel-button-previous" type="button"
+          aria-label="Show previous planner result">
+          <span class="icon" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
+        </button>
+
+        <div class="rollout-viewport" tabindex="0">
+          <div class="rollout-strip">
+            <figure class="rollout-card">
+              <figcaption>Get the Green Face on Top</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/repose-planner/green.webp"
+                aria-label="Repose with a planner, green target">
+                <source src="./media/videos/repose-planner/green.mp4" type="video/mp4">
+              </video>
+            </figure>
+
+            <figure class="rollout-card">
+              <figcaption>Get the Yellow Face on Top</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/repose-planner/yellow.webp"
+                aria-label="Repose with a planner, yellow target">
+                <source src="./media/videos/repose-planner/yellow.mp4" type="video/mp4">
+              </video>
+            </figure>
+
+            <figure class="rollout-card">
+              <figcaption>Get the Orange Face on Top</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/repose-planner/orange.webp"
+                aria-label="Repose with a planner, orange target">
+                <source src="./media/videos/repose-planner/orange.mp4" type="video/mp4">
+              </video>
+            </figure>
+
+            <figure class="rollout-card">
+              <figcaption>Get the Red Face on Top</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/repose-planner/red.webp"
+                aria-label="Repose with a planner, red target">
+                <source src="./media/videos/repose-planner/red.mp4" type="video/mp4">
+              </video>
+            </figure>
+
+            <figure class="rollout-card">
+              <figcaption>Get the Pink Face on Top</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/repose-planner/pink.webp"
+                aria-label="Repose with a planner, pink target">
+                <source src="./media/videos/repose-planner/pink.mp4" type="video/mp4">
+              </video>
+            </figure>
+
+            <figure class="rollout-card">
+              <figcaption>Get the Blue Face on Top</figcaption>
+              <video muted loop playsinline controls preload="metadata"
+                poster="./media/images/repose-planner/blue.webp"
+                aria-label="Repose with a planner, blue target">
+                <source src="./media/videos/repose-planner/blue.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+        </div>
+
+        <button class="carousel-button carousel-button-next" type="button"
+          aria-label="Show next planner result">
+          <span class="icon" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+        </button>
+
+        <div class="carousel-status">
+          <div class="carousel-dots" aria-label="Choose planner result position"></div>
+          <span class="carousel-count" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="section demo-section adaptation-section-alt">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-2">Interactive Demo: Repose</h2>
+        </div>
+      </div>
+      <iframe
+        class="live-demo-frame"
+        src="./demo/dist/index.html"
+        title="Interactive ViBe Repose demo"
+        loading="lazy"
+        allow="fullscreen"
+        allowfullscreen
+      ></iframe>
     </div>
   </section>
 
