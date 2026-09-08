@@ -2,6 +2,79 @@ body {
   font-family: 'Noto Sans', sans-serif;
 }
 
+.project-hero {
+  position: relative;
+  min-height: 560px;
+  min-height: clamp(560px, 72svh, 760px);
+  overflow: hidden;
+  background: #171819;
+}
+
+.project-hero-media,
+.project-hero-scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.project-hero-media {
+  z-index: 0;
+  background: #171819 url('./media/videos/hero/vibe-hero-poster.jpg') center / cover no-repeat;
+}
+
+.project-hero-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.project-hero-scrim {
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(5, 8, 12, 0.38) 0%, rgba(5, 8, 12, 0.5) 54%, rgba(5, 8, 12, 0.66) 100%),
+    linear-gradient(90deg, rgba(5, 8, 12, 0.18), transparent 32%, transparent 68%, rgba(5, 8, 12, 0.18));
+}
+
+.project-hero .hero-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: 4rem 1.5rem;
+}
+
+.project-hero .publication-title {
+  color: #fff;
+  font-size: clamp(2.15rem, 5vw, 4rem);
+  line-height: 1.08;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72);
+}
+
+.project-hero .publication-authors {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+
+.project-hero .publication-authors a,
+.project-hero .publication-authors .author-name {
+  color: #fff !important;
+}
+
+.project-hero .publication-links .button {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(16, 18, 20, 0.78);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+.project-hero .publication-links a.button:hover {
+  border-color: rgba(255, 255, 255, 0.52);
+  background: rgba(6, 7, 8, 0.9);
+}
+
 .footer .icon-link {
   color: #000;
   font-size: 25px;
@@ -396,6 +469,19 @@ body {
 }
 
 @media screen and (max-width: 768px) {
+  .project-hero {
+    min-height: 82vh;
+    min-height: 82svh;
+  }
+
+  .project-hero .hero-body {
+    padding: 3rem 1rem;
+  }
+
+  .project-hero .publication-title {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
   .project-metrics {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -440,6 +526,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .project-hero-video {
+    display: none;
+  }
+
   .rollout-strip {
     transition: none;
   }

@@ -1,4 +1,21 @@
 (() => {
+  const heroVideo = document.querySelector('.project-hero-video');
+
+  if (heroVideo) {
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncHeroVideo = () => {
+      if (document.hidden || reducedMotionQuery.matches) {
+        heroVideo.pause();
+      } else {
+        heroVideo.play().catch(() => {});
+      }
+    };
+
+    reducedMotionQuery.addEventListener('change', syncHeroVideo);
+    document.addEventListener('visibilitychange', syncHeroVideo);
+    syncHeroVideo();
+  }
+
   const carousels = document.querySelectorAll('.rollout-carousel');
 
   carousels.forEach((carousel) => {
