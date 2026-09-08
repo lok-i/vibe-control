@@ -262,11 +262,6 @@ body {
   background: #fff;
 }
 
-.approach-container {
-  width: min(100%, 1400px);
-  max-width: 1400px !important;
-}
-
 .approach-figure {
   margin: 2rem 0 0;
 }
@@ -309,11 +304,6 @@ body {
 .rollout-section {
   overflow: hidden;
   background: #fff;
-}
-
-.rollout-container {
-  width: min(100%, 1280px);
-  max-width: 1280px !important;
 }
 
 .rollout-heading {
