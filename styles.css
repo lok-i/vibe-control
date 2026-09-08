@@ -254,6 +254,23 @@ body {
   background: #fff;
 }
 
+.citation-section {
+  background: #fff;
+}
+
+.citation-block {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+  border: 1px solid #dedede;
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
+  background: #f7f7f7;
+  color: #252525;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre;
+}
+
 .rollout-section {
   overflow: hidden;
   background: #fff;
