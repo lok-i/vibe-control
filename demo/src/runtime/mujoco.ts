@@ -5,6 +5,14 @@ import type { BundleManifest, PolicyManifest } from "../types";
 
 export type MujocoModule = Awaited<ReturnType<typeof loadMujoco>>;
 
+export interface EpisodePerturbation {
+  seed: number;
+  robotYaw: number;
+  cubeX: number;
+  cubeY: number;
+  cubeYaw: number;
+}
+
 export class ReposeSim {
   readonly jointQpos: number[];
   readonly jointQvel: number[];
@@ -73,6 +81,47 @@ export class ReposeSim {
   reset(): void {
     this.mj.mj_resetDataKeyframe(this.model, this.data, 0);
     this.mj.mj_forward(this.model, this.data);
+  }
+
+  /** Deterministic, paired perturbations for the headless A/B evaluator. */
+  resetPerturbed(seed: number): EpisodePerturbation {
+    this.reset();
+    let state = seed >>> 0;
+    const random = (): number => {
+      state ^= state << 13;
+      state ^= state >>> 17;
+      state ^= state << 5;
+      return (state >>> 0) / 0x1_0000_0000;
+    };
+    const robotYaw = (random() * 12 - 6) * Math.PI / 180;
+    const cubeX = 0.66 + random() * 0.26;
+    const cubeY = (random() * 2 - 1) * 0.10;
+    const cubeYaw = (random() * 2 - 1) * Math.PI;
+
+    const rootJoint = this.model.jnt("floating_base_joint");
+    const rootAt = Number(this.model.jnt_qposadr[rootJoint.id]);
+    rootJoint.delete();
+    this.data.qpos[rootAt + 3] = Math.cos(robotYaw / 2);
+    this.data.qpos[rootAt + 4] = 0;
+    this.data.qpos[rootAt + 5] = 0;
+    this.data.qpos[rootAt + 6] = Math.sin(robotYaw / 2);
+
+    const cubeJoint = this.model.jnt("cube_joint");
+    const cubeAt = Number(this.model.jnt_qposadr[cubeJoint.id]);
+    cubeJoint.delete();
+    this.data.qpos[cubeAt] = cubeX;
+    this.data.qpos[cubeAt + 1] = cubeY;
+    const halfYaw = cubeYaw / 2;
+    const yawW = Math.cos(halfYaw);
+    const yawZ = Math.sin(halfYaw);
+    const baseW = Math.SQRT1_2;
+    const baseY = -Math.SQRT1_2;
+    this.data.qpos[cubeAt + 3] = yawW * baseW;
+    this.data.qpos[cubeAt + 4] = -yawZ * baseY;
+    this.data.qpos[cubeAt + 5] = yawW * baseY;
+    this.data.qpos[cubeAt + 6] = yawZ * baseW;
+    this.mj.mj_forward(this.model, this.data);
+    return { seed, robotYaw, cubeX, cubeY, cubeYaw };
   }
 
   jointPosition(out = new Float32Array(29)): Float32Array {

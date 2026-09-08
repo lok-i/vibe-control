@@ -17,7 +17,17 @@ const PROCESSING_MESSAGES = [
   "Repatchulating visual tokens",
   "Propriomorphing control phase",
 ] as const;
-const debugStopAt = Number(new URLSearchParams(window.location.search).get("stopAt") ?? Number.NaN);
+const TURN_LABELS: Record<string, string> = {
+  R: "ight",
+  L: "eft",
+  F: "ront",
+  B: "ack",
+  U: "p",
+  D: "own",
+};
+const query = new URLSearchParams(window.location.search);
+const debugStopAt = Number(query.get("stopAt") ?? Number.NaN);
+const plannerProfile = query.get("planner") === "v9_3_web" ? "v9_3_web" : "v7_1";
 
 function requireElement<T extends HTMLElement>(selector: string): T {
   const element = document.querySelector<T>(selector);
@@ -48,7 +58,11 @@ const elements = {
   sees: requireElement<HTMLElement>("#sees"),
   target: requireElement<HTMLElement>("#target"),
   clip: requireElement<HTMLElement>("#clip"),
+  ladder: requireElement<HTMLOListElement>("#turn-ladder"),
+  plannerSelect: requireElement<HTMLSelectElement>("#planner-select"),
 };
+
+elements.plannerSelect.value = plannerProfile;
 
 let sim: ReposeSim | null = null;
 let viewer: ReposeViewer | null = null;
@@ -174,6 +188,7 @@ function updateStatus(): void {
   elements.sees.textContent = state.seenColor >= 0 ? (COLORS[state.seenColor] ?? "—") : "—";
   elements.target.textContent = COLORS[state.targetColor] ?? "—";
   elements.clip.textContent = state.clipLabel;
+  updateLadder(state);
   updateActivity(state);
   for (const button of elements.colors.querySelectorAll<HTMLButtonElement>("button")) {
     const color = Number(button.dataset.color);
@@ -183,11 +198,34 @@ function updateStatus(): void {
   }
 }
 
+function updateLadder(state: PlannerView): void {
+  if (elements.ladder.dataset.pattern !== state.ladderPattern) {
+    elements.ladder.replaceChildren(...Array.from(state.ladderPattern, (turn, index) => {
+      const item = document.createElement("li");
+      item.className = "turn-step";
+      item.dataset.rung = String(index);
+      item.innerHTML = `<strong>${turn}</strong><span>${TURN_LABELS[turn] ?? turn}</span>`;
+      item.setAttribute("aria-label", `${turn}${TURN_LABELS[turn] ?? ""}`);
+      return item;
+    }));
+    elements.ladder.dataset.pattern = state.ladderPattern;
+  }
+  const active = state.ladderPattern.length > 0
+    ? state.ladderRung % state.ladderPattern.length
+    : -1;
+  for (const item of elements.ladder.querySelectorAll<HTMLElement>(".turn-step")) {
+    const current = Number(item.dataset.rung) === active;
+    item.classList.toggle("is-current", current);
+    if (current) item.setAttribute("aria-current", "step");
+    else item.removeAttribute("aria-current");
+  }
+}
+
 async function start(): Promise<void> {
   elements.start.disabled = true;
   elements.start.textContent = "Loading…";
   try {
-    const assets = await loadAssets(setProgress);
+    const assets = await loadAssets(setProgress, plannerProfile);
     sim = await ReposeSim.create(assets.bundle, assets.policy, setProgress);
     viewer = new ReposeViewer(sim, elements.viewer, elements.attention);
     headPixels = viewer.render(null, 0);
@@ -223,7 +261,14 @@ async function controlLoop(): Promise<void> {
         const root = sim.rootPose();
         const cube = sim.cubePose();
         const seen = readCube(root.pos, root.quat, cube.pos, cube.quat);
-        planner.update(seen, policy.cameraOmega(sim), root.pos, root.quat, cube.pos);
+        planner.update(
+          seen,
+          policy.cameraOmega(sim),
+          root.pos,
+          root.quat,
+          cube.pos,
+          sim.jointPosition(),
+        );
         const output = await policy.infer(sim, headPixels, planner.horizon(), planner.view().targetColor);
         attention = output.attention;
         sim.applyAction(output.action);
@@ -261,6 +306,16 @@ elements.reset.addEventListener("click", () => {
   updateStatus();
 });
 elements.cameraReset.addEventListener("click", () => viewer?.resetCamera());
+elements.plannerSelect.addEventListener("change", () => {
+  const profile = elements.plannerSelect.value;
+  if (profile !== "v7_1" && profile !== "v9_3_web") return;
+  elements.plannerSelect.disabled = true;
+  setPaused(true);
+  const next = new URL(window.location.href);
+  if (profile === "v7_1") next.searchParams.delete("planner");
+  else next.searchParams.set("planner", profile);
+  window.location.assign(next);
+});
 elements.fullscreen.addEventListener("click", () => {
   if (document.fullscreenElement) void document.exitFullscreen();
   else void elements.viewport.requestFullscreen();

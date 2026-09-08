@@ -142,6 +142,38 @@ export class ReposeViewer {
   }
 
   render(attention: Float32Array | null, query: number): Uint8Array {
+    this.syncGeoms();
+    this.positionOrbitCamera();
+    this.positionHeadCamera();
+    this.renderer.setRenderTarget(null);
+    this.renderer.render(this.scene, this.camera);
+    this.renderer.setRenderTarget(this.headTarget);
+    this.renderer.render(this.scene, this.headCamera);
+    this.renderer.readRenderTargetPixels(this.headTarget, 0, 0, HEAD_WIDTH, HEAD_HEIGHT, this.headPixels);
+    this.renderer.setRenderTarget(null);
+    this.paintAttention(attention, query);
+    return this.headPixels;
+  }
+
+  /** Headless evaluation seam: render only the policy's actual head camera. */
+  renderHead(): Uint8Array {
+    this.syncGeoms();
+    this.positionHeadCamera();
+    this.renderer.setRenderTarget(this.headTarget);
+    this.renderer.render(this.scene, this.headCamera);
+    this.renderer.readRenderTargetPixels(
+      this.headTarget,
+      0,
+      0,
+      HEAD_WIDTH,
+      HEAD_HEIGHT,
+      this.headPixels,
+    );
+    this.renderer.setRenderTarget(null);
+    return this.headPixels;
+  }
+
+  private syncGeoms(): void {
     const xpos = this.sim.data.geom_xpos;
     const xmat = this.sim.data.geom_xmat;
     for (const { mesh, id } of this.geoms) {
@@ -154,16 +186,6 @@ export class ReposeViewer {
         0, 0, 0, 1,
       );
     }
-    this.positionOrbitCamera();
-    this.positionHeadCamera();
-    this.renderer.setRenderTarget(null);
-    this.renderer.render(this.scene, this.camera);
-    this.renderer.setRenderTarget(this.headTarget);
-    this.renderer.render(this.scene, this.headCamera);
-    this.renderer.readRenderTargetPixels(this.headTarget, 0, 0, HEAD_WIDTH, HEAD_HEIGHT, this.headPixels);
-    this.renderer.setRenderTarget(null);
-    this.paintAttention(attention, query);
-    return this.headPixels;
   }
 
   private positionOrbitCamera(): void {

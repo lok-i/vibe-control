@@ -23,6 +23,16 @@ button {
   font: inherit;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .demo {
   width: 100%;
   overflow: hidden;
@@ -95,6 +105,37 @@ button {
 .utility-controls button:hover,
 .utility-controls button:focus-visible {
   background: rgba(20, 21, 24, 0.72);
+}
+
+.planner-picker-overlay select {
+  width: 70px;
+  height: 31px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 0 22px 0 10px;
+  background: rgba(20, 21, 24, 0.48);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.planner-picker-overlay select:hover,
+.planner-picker-overlay select:focus-visible {
+  background-color: rgba(20, 21, 24, 0.72);
+  outline: none;
+}
+
+.planner-picker-overlay select:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.planner-picker-overlay option {
+  background: #fff;
+  color: #202124;
 }
 
 .boot {
@@ -290,7 +331,7 @@ button {
 
 .status {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 0.8fr)) minmax(260px, 1.4fr);
   border-top: 1px solid #e7e7e4;
   border-bottom: 1px solid #e7e7e4;
   background: #fafaf9;
@@ -326,6 +367,64 @@ button {
   text-overflow: ellipsis;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.turn-ladder {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.turn-step {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 5px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 3px 7px;
+  color: #666764;
+  font-size: 10px;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.turn-step:not(:last-child)::after {
+  position: absolute;
+  right: -5px;
+  bottom: 3px;
+  color: #a2a29f;
+  content: ",";
+}
+
+.turn-step:last-child {
+  margin-right: 0;
+}
+
+.turn-step strong {
+  color: inherit;
+  font-size: inherit;
+  font-weight: 850;
+  letter-spacing: normal;
+  overflow: visible;
+  text-transform: none;
+}
+
+.turn-step span {
+  color: inherit;
+  font-size: inherit;
+  font-weight: 550;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.turn-step.is-current {
+  border-color: #4f46e5;
+  background: #f4f3ff;
+  color: #332ca3;
+  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.08);
 }
 
 .target-picker {
@@ -418,7 +517,7 @@ button {
     left: 12px;
   }
 
-  .utility-controls button:nth-child(3) {
+  #camera-reset {
     display: none;
   }
 
@@ -426,12 +525,22 @@ button {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .status > div:nth-child(2) {
+  .status > div:nth-child(2),
+  .status > div:nth-child(4),
+  .status > div:last-child {
     border-right: 0;
   }
 
-  .status > div:nth-child(-n + 2) {
+  .status > div:nth-child(-n + 4) {
     border-bottom: 1px solid #e7e7e4;
+  }
+
+  .status-ladder {
+    grid-column: 1 / -1;
+  }
+
+  .turn-ladder {
+    width: auto;
   }
 
   .target-picker {

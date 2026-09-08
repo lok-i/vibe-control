@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#222326" />
-    <title>ViBe Repose Demo</title>
+    <title>ViBe Repose Cube Demo</title>
   </head>
   <body>
-    <main id="demo" class="demo" aria-label="ViBe Repose demo">
+    <main id="demo" class="demo" aria-label="ViBe Repose Cube demo">
       <div id="viewport" class="viewport">
         <div id="viewer" class="viewer" aria-label="Third-person MuJoCo viewer"></div>
 
@@ -16,6 +16,13 @@
         </section>
 
         <div class="utility-controls" aria-label="Simulation controls">
+          <label class="planner-picker-overlay" for="planner-select">
+            <span class="visually-hidden">Planner version</span>
+            <select id="planner-select" aria-label="Planner version" title="Planner version">
+              <option value="v7_1">v7</option>
+              <option value="v9_3_web">v9.3</option>
+            </select>
+          </label>
           <button id="pause" type="button" aria-label="Play simulation" title="Play">▶</button>
           <button id="reset" type="button" aria-label="Reset simulation" title="Reset">↻</button>
           <button id="camera-reset" type="button" aria-label="Reset camera" title="Reset camera">⌖</button>
@@ -23,7 +30,7 @@
         </div>
 
         <section id="boot" class="boot" aria-live="polite">
-          <p class="eyebrow">ViBe · Repose</p>
+          <p class="eyebrow">ViBe · Repose Cube</p>
           <h1>Run the policy locally</h1>
           <p id="boot-detail">MuJoCo physics, visual policy, and planner execute in this browser.</p>
           <button id="start" type="button">Start demo</button>
@@ -52,6 +59,14 @@
         <div><span>Target</span><strong id="target">blue</strong></div>
         <div><span>Clip</span><strong id="clip">—</strong></div>
         <div><span>Mode</span><strong id="mode">idle</strong></div>
+        <div class="status-ladder">
+          <span>Turn ladder</span>
+          <ol id="turn-ladder" class="turn-ladder" data-pattern="RRF" aria-label="Expected turn sequence">
+            <li class="turn-step is-current" data-rung="0" aria-current="step"><strong>R</strong><span>ight</span></li>
+            <li class="turn-step" data-rung="1"><strong>R</strong><span>ight</span></li>
+            <li class="turn-step" data-rung="2"><strong>F</strong><span>ront</span></li>
+          </ol>
+        </div>
       </section>
 
       <section class="target-picker" aria-label="Select target color">

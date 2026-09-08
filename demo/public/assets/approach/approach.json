@@ -1,0 +1,74 @@
+{
+  "schema": "vibe.repose.approach.v1",
+  "source_sha256": "5869ef2903b06590a9bd95a47674d30d0df68277dcca81d4afa12b4fdc2db018",
+  "fps": 50,
+  "frames": 100,
+  "windows": [
+    {
+      "end": 92,
+      "distance": 0.35187190771102905,
+      "travel_from_root": -0.11564498865897965
+    },
+    {
+      "end": 99,
+      "distance": 0.4088127315044403,
+      "travel_from_root": -0.12570148432548353
+    }
+  ],
+  "arrays": {
+    "joint_pos": {
+      "file": "joint_pos.bin",
+      "dtype": "<f4",
+      "shape": [
+        100,
+        29
+      ],
+      "bytes": 11600
+    },
+    "joint_vel": {
+      "file": "joint_vel.bin",
+      "dtype": "<f4",
+      "shape": [
+        100,
+        29
+      ],
+      "bytes": 11600
+    },
+    "pelvis_quat": {
+      "file": "pelvis_quat.bin",
+      "dtype": "<f4",
+      "shape": [
+        100,
+        4
+      ],
+      "bytes": 1600
+    },
+    "pelvis_lin_vel": {
+      "file": "pelvis_lin_vel.bin",
+      "dtype": "<f4",
+      "shape": [
+        100,
+        3
+      ],
+      "bytes": 1200
+    },
+    "pelvis_ang_vel": {
+      "file": "pelvis_ang_vel.bin",
+      "dtype": "<f4",
+      "shape": [
+        100,
+        3
+      ],
+      "bytes": 1200
+    },
+    "contact": {
+      "file": "contact.bin",
+      "dtype": "|u1",
+      "shape": [
+        100,
+        12
+      ],
+      "bytes": 1200
+    }
+  }
+}

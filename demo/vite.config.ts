@@ -8,6 +8,12 @@ export default defineConfig({
     assetsInlineLimit: 0,
     sourcemap: true,
     chunkSizeWarningLimit: 8_000,
+    rollupOptions: {
+      input: {
+        demo: "index.html",
+        benchmark: "benchmark.html",
+      },
+    },
   },
   server: {
     fs: { strict: true },

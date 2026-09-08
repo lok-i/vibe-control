@@ -4,6 +4,7 @@ import { EMPTY_READ, type CubeRead } from "./sight";
 export interface CubeBelief {
   valid: boolean;
   blind: boolean;
+  reads: number;
   poseOk: boolean;
   votes: number;
   color: number;
@@ -41,6 +42,7 @@ export class Belief {
     return {
       valid: votes >= this.cfg.belief_min_votes,
       blind: this.reads < this.cfg.belief_min_votes,
+      reads: this.reads,
       poseOk: pose !== null,
       votes,
       color,

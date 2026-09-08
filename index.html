@@ -3,10 +3,10 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="ViBe: Visual Behavior Adaptation for Perceptive Humanoid Control">
+  <meta name="description" content="ViBe: Visual Behavior Adaptation for Perceptive Humanoid Whole-body Control">
   <meta name="keywords" content="Robotics, Humanoid Control, Reinforcement Learning, Computer Vision">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ViBe: Visual Behavior Adaptation for Perceptive Humanoid Control</title>
+  <title>ViBe: Visual Behavior Adaptation for Perceptive Humanoid Whole-body Control</title>
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css">
@@ -21,7 +21,7 @@
         <div class="columns is-centered">
           <div class="column has-text-centered">
             <h1 class="title is-1 publication-title">
-              ViBe: Visual Behavior Adaptation<br>for Perceptive Humanoid Control
+              ViBe: Visual Behavior Adaptation<br>for Perceptive Humanoid Whole-body Control
             </h1>
 
             <div class="is-size-5 publication-authors">
@@ -71,11 +71,15 @@
 
   <section id="supplementary-video" class="section supplementary-video-section">
     <div class="container is-max-desktop">
-      <div class="summary-video-placeholder placeholder-media" aria-label="Summary video coming soon">
-        <span class="placeholder-label">
-          <span class="icon" aria-hidden="true"><i class="fa-solid fa-circle-play"></i></span>
-          Summary video coming soon
-        </span>
+      <div class="publication-video">
+        <iframe
+          src="https://www.youtube.com/embed/aHO-7R-ZH4o?si=geNlDQjd-cNArM1o"
+          title="ViBe supplementary video"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          loading="lazy"
+          allowfullscreen></iframe>
       </div>
     </div>
   </section>
@@ -94,7 +98,25 @@
     </div>
   </section>
 
-  <section id="rollouts" class="section rollout-section">
+  <section id="demo" class="section demo-section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-2">Interactive Demo: Repose Cube</h2>
+        </div>
+      </div>
+      <iframe
+        class="live-demo-frame"
+        src="./demo/dist/index.html"
+        title="Interactive ViBe Repose Cube demo"
+        loading="lazy"
+        allow="fullscreen"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+
+  <section id="rollouts" class="section rollout-section adaptation-section-alt">
     <div class="container rollout-container">
       <div class="columns is-centered has-text-centered rollout-heading">
         <div class="column is-four-fifths">
@@ -115,10 +137,10 @@
         <div class="rollout-viewport" tabindex="0">
           <div class="rollout-strip">
             <figure class="rollout-card">
-              <figcaption>Repose</figcaption>
+              <figcaption>Repose Cube</figcaption>
               <video muted loop playsinline controls preload="metadata"
                 poster="./media/images/rollouts/repose.webp"
-                aria-label="Repose simulation rollout with attention map inset">
+                aria-label="Repose Cube simulation rollout with attention map inset">
                 <source src="./media/videos/rollouts/repose.mp4" type="video/mp4">
               </video>
             </figure>
@@ -133,10 +155,10 @@
             </figure>
 
             <figure class="rollout-card">
-              <figcaption>Dodge</figcaption>
+              <figcaption>Dodge Ball</figcaption>
               <video muted loop playsinline controls preload="metadata"
                 poster="./media/images/rollouts/dodge.webp"
-                aria-label="Dodge simulation rollout with attention map inset">
+                aria-label="Dodge Ball simulation rollout with attention map inset">
                 <source src="./media/videos/rollouts/dodge.mp4" type="video/mp4">
               </video>
             </figure>
@@ -174,7 +196,7 @@
     </div>
   </section>
 
-  <section id="environment-constraints" class="section adaptation-section adaptation-section-alt">
+  <section id="environment-constraints" class="section adaptation-section">
     <div class="container is-max-desktop">
       <div class="has-text-centered">
         <h2 class="title is-2">Adapt to Environment Constraints</h2>
@@ -202,7 +224,7 @@
     </div>
   </section>
 
-  <section id="external-dynamics" class="section adaptation-section">
+  <section id="external-dynamics" class="section adaptation-section adaptation-section-alt">
     <div class="container rollout-container">
       <div class="has-text-centered">
         <h2 class="title is-2">Adapt to External Dynamics</h2>
@@ -218,37 +240,37 @@
         <div class="rollout-viewport" tabindex="0">
           <div class="rollout-strip">
             <figure class="rollout-card">
-              <figcaption>Repose</figcaption>
+              <figcaption>Repose Cube</figcaption>
               <video muted loop playsinline controls preload="metadata"
                 poster="./media/images/external-dynamics/repose.webp"
-                aria-label="Repose under external dynamics">
+                aria-label="Repose Cube under external dynamics">
                 <source src="./media/videos/external-dynamics/repose.mp4" type="video/mp4">
               </video>
             </figure>
 
             <figure class="rollout-card">
-              <figcaption>Suitcase</figcaption>
+              <figcaption>Pick-Place Suitcase</figcaption>
               <video muted loop playsinline controls preload="metadata"
                 poster="./media/images/external-dynamics/suitcase.webp"
-                aria-label="Suitcase manipulation under external dynamics">
+                aria-label="Pick-Place Suitcase under external dynamics">
                 <source src="./media/videos/external-dynamics/suitcase.mp4" type="video/mp4">
               </video>
             </figure>
 
             <figure class="rollout-card">
-              <figcaption>Dodge</figcaption>
+              <figcaption>Dodge Ball</figcaption>
               <video muted loop playsinline controls preload="metadata"
                 poster="./media/images/external-dynamics/dodge.webp"
-                aria-label="Dodge under external dynamics">
+                aria-label="Dodge Ball under external dynamics">
                 <source src="./media/videos/external-dynamics/dodge.mp4" type="video/mp4">
               </video>
             </figure>
 
             <figure class="rollout-card">
-              <figcaption>Trash Can</figcaption>
+              <figcaption>Pick-Place Trash Can</figcaption>
               <video muted loop playsinline controls preload="metadata"
                 poster="./media/images/external-dynamics/trash-can.webp"
-                aria-label="Trash can manipulation under external dynamics">
+                aria-label="Pick-Place Trash Can under external dynamics">
                 <source src="./media/videos/external-dynamics/trash-can.mp4" type="video/mp4">
               </video>
             </figure>
@@ -268,7 +290,7 @@
     </div>
   </section>
 
-  <section id="visual-robustness" class="section adaptation-section adaptation-section-alt">
+  <section id="visual-robustness" class="section adaptation-section">
     <div class="container rollout-container">
       <div class="has-text-centered">
         <h2 class="title is-2">Visual Robustness</h2>
@@ -293,10 +315,10 @@
             </figure>
 
             <figure class="rollout-card">
-              <figcaption>Repose — Disco Lighting</figcaption>
+              <figcaption>Repose Cube — Disco Lighting</figcaption>
               <video muted loop playsinline controls preload="metadata"
                 poster="./media/images/visually-robust/repose-disco.webp"
-                aria-label="Repose under disco lighting for visual robustness">
+                aria-label="Repose Cube under disco lighting for visual robustness">
                 <source src="./media/videos/visually-robust/repose-disco.mp4" type="video/mp4">
               </video>
             </figure>
@@ -311,10 +333,10 @@
             </figure>
 
             <figure class="rollout-card">
-              <figcaption>Repose — Low Light</figcaption>
+              <figcaption>Repose Cube — Low Light</figcaption>
               <video muted loop playsinline controls preload="metadata"
                 poster="./media/images/visually-robust/repose-dark.webp"
-                aria-label="Repose under low light for visual robustness">
+                aria-label="Repose Cube under low light for visual robustness">
                 <source src="./media/videos/visually-robust/repose-dark.mp4" type="video/mp4">
               </video>
             </figure>
@@ -334,14 +356,14 @@
     </div>
   </section>
 
-  <section id="repose-planner" class="section adaptation-section">
+  <section id="repose-planner" class="section adaptation-section adaptation-section-alt">
     <div class="container rollout-container">
       <div class="has-text-centered">
-        <h2 class="title is-2">Repose with a Planner</h2>
+        <h2 class="title is-2">Repose Cube with a Planner</h2>
       </div>
 
       <div class="rollout-carousel adaptation-carousel" role="region" aria-roledescription="carousel"
-        aria-label="Repose with a planner videos">
+        aria-label="Repose Cube with a planner videos">
         <button class="carousel-button carousel-button-previous" type="button"
           aria-label="Show previous planner result">
           <span class="icon" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
@@ -353,7 +375,7 @@
               <figcaption>Get the Green Face on Top</figcaption>
               <video muted loop playsinline controls preload="metadata"
                 poster="./media/images/repose-planner/green.webp"
-                aria-label="Repose with a planner, green target">
+                aria-label="Repose Cube with a planner, green target">
                 <source src="./media/videos/repose-planner/green.mp4" type="video/mp4">
               </video>
             </figure>
@@ -362,7 +384,7 @@
               <figcaption>Get the Yellow Face on Top</figcaption>
               <video muted loop playsinline controls preload="metadata"
                 poster="./media/images/repose-planner/yellow.webp"
-                aria-label="Repose with a planner, yellow target">
+                aria-label="Repose Cube with a planner, yellow target">
                 <source src="./media/videos/repose-planner/yellow.mp4" type="video/mp4">
               </video>
             </figure>
@@ -371,7 +393,7 @@
               <figcaption>Get the Orange Face on Top</figcaption>
               <video muted loop playsinline controls preload="metadata"
                 poster="./media/images/repose-planner/orange.webp"
-                aria-label="Repose with a planner, orange target">
+                aria-label="Repose Cube with a planner, orange target">
                 <source src="./media/videos/repose-planner/orange.mp4" type="video/mp4">
               </video>
             </figure>
@@ -380,7 +402,7 @@
               <figcaption>Get the Red Face on Top</figcaption>
               <video muted loop playsinline controls preload="metadata"
                 poster="./media/images/repose-planner/red.webp"
-                aria-label="Repose with a planner, red target">
+                aria-label="Repose Cube with a planner, red target">
                 <source src="./media/videos/repose-planner/red.mp4" type="video/mp4">
               </video>
             </figure>
@@ -389,7 +411,7 @@
               <figcaption>Get the Pink Face on Top</figcaption>
               <video muted loop playsinline controls preload="metadata"
                 poster="./media/images/repose-planner/pink.webp"
-                aria-label="Repose with a planner, pink target">
+                aria-label="Repose Cube with a planner, pink target">
                 <source src="./media/videos/repose-planner/pink.mp4" type="video/mp4">
               </video>
             </figure>
@@ -398,7 +420,7 @@
               <figcaption>Get the Blue Face on Top</figcaption>
               <video muted loop playsinline controls preload="metadata"
                 poster="./media/images/repose-planner/blue.webp"
-                aria-label="Repose with a planner, blue target">
+                aria-label="Repose Cube with a planner, blue target">
                 <source src="./media/videos/repose-planner/blue.mp4" type="video/mp4">
               </video>
             </figure>
@@ -415,24 +437,6 @@
           <span class="carousel-count" aria-live="polite"></span>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="demo" class="section demo-section adaptation-section-alt">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-2">Interactive Demo: Repose</h2>
-        </div>
-      </div>
-      <iframe
-        class="live-demo-frame"
-        src="./demo/dist/index.html"
-        title="Interactive ViBe Repose demo"
-        loading="lazy"
-        allow="fullscreen"
-        allowfullscreen
-      ></iframe>
     </div>
   </section>
 

@@ -1,6 +1,6 @@
 export const COLORS = ["red", "orange", "green", "yellow", "blue", "pink"] as const;
 export type ColorName = (typeof COLORS)[number];
-export type PlannerMode = "settle" | "scan" | "enter" | "clip";
+export type PlannerMode = "settle" | "scan" | "enter" | "clip" | "approach";
 
 export interface BundleFile {
   path: string;
@@ -29,6 +29,31 @@ export interface ReferenceManifest {
   arrays: Record<string, ArraySpec>;
 }
 
+export interface ApproachWindowSpec {
+  end: number;
+  distance: number;
+  travel_from_root: number;
+}
+
+export interface ApproachReferenceManifest {
+  schema: string;
+  source_sha256: string;
+  fps: number;
+  frames: number;
+  windows: ApproachWindowSpec[];
+  arrays: Record<string, ArraySpec>;
+}
+
+export interface ApproachReferenceData {
+  manifest: ApproachReferenceManifest;
+  jointPos: Float32Array;
+  jointVel: Float32Array;
+  pelvisQuat: Float32Array;
+  pelvisLinVel: Float32Array;
+  pelvisAngVel: Float32Array;
+  contact: Uint8Array;
+}
+
 export interface ReferenceData {
   manifest: ReferenceManifest;
   jointPos: Float32Array;
@@ -37,6 +62,7 @@ export interface ReferenceData {
   pelvisLinVel: Float32Array;
   pelvisAngVel: Float32Array;
   contact: Uint8Array;
+  approach?: ApproachReferenceData;
 }
 
 export interface PlannerConfig {
@@ -58,6 +84,36 @@ export interface PlannerConfig {
   enter_yaw_rate_deg: number;
   enter_joint_rate: number;
   still_slot: number;
+  unified_transitions?: boolean;
+  entry_match_velocity?: boolean;
+  entry_hold_source_tilt?: boolean;
+  entry_angular_velocity?: boolean;
+  belief_scan_after_reads?: number;
+  stateful_scan?: boolean;
+  search_left_first?: boolean;
+  search_left_each_cycle?: boolean;
+  smooth_scan?: boolean;
+  scan_yaw_rate_deg?: number;
+  scan_yaw_accel_deg?: number;
+  recovery_joint_rate?: number;
+  recovery_min_s?: number;
+  recovery_max_s?: number;
+  recovery_transitions?: boolean;
+  approach_enabled?: boolean;
+  approach_enter_forward_m?: number;
+  approach_enter_lateral_m?: number;
+  approach_target_forward_m?: number;
+  approach_max_step_m?: number;
+  approach_turn_max_deg?: number;
+  approach_turn_max_attempts?: number;
+  approach_min_progress_m?: number;
+  approach_max_attempts?: number;
+  approach_no_progress_limit?: number;
+  approach_escalate_window?: boolean;
+  approach_forward_only?: boolean;
+  approach_latch_blocked?: boolean;
+  approach_fallback_to_clip?: boolean;
+  approach_before_first_clip_only?: boolean;
 }
 
 export interface PlannerManifest {
@@ -116,6 +172,18 @@ export interface Plan {
   row: number;
   sym: number;
   yawOffset: number;
+  entryYaw: number;
+  matchedEntryYaw: number;
+  entryTranslation: number;
+  entryBearing: number;
+  entryForward: number;
+  entryLateral: number;
+  approachWindow: number;
+  approachRequested: number;
+  approachCovered: number;
+  approachTurn: boolean;
+  searchScan: boolean;
+  searchPhase: number;
 }
 
 export interface PlannerView {
@@ -125,6 +193,9 @@ export interface PlannerView {
   clipLabel: string;
   stagedTarget: number | null;
   solved: boolean;
+  ladderPattern: string;
+  ladderRung: number;
+  expectedTurn: string;
 }
 
 export interface ReferenceHorizon {

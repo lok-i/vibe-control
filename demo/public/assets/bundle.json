@@ -1,7 +1,42 @@
 {
   "schema": "vibe.repose.web-bundle.v1",
-  "bytes": 175681991,
+  "bytes": 175714094,
   "files": [
+    {
+      "path": "approach/approach.json",
+      "bytes": 1340,
+      "sha256": "538256f0754a67f90451674ae86eb9c0840837b2b2942fd8aac63e1f0f27ed03"
+    },
+    {
+      "path": "approach/contact.bin",
+      "bytes": 1200,
+      "sha256": "655a3ef0465a9f30fddf25f4dde0c19a05c6f9069b83961800c1944165955273"
+    },
+    {
+      "path": "approach/joint_pos.bin",
+      "bytes": 11600,
+      "sha256": "e649e159d4ee04824e1e1ac55381d12695552063a7dc328643475e471fa11c7e"
+    },
+    {
+      "path": "approach/joint_vel.bin",
+      "bytes": 11600,
+      "sha256": "e4a762cfb0e4513b3de1ba7b09f5390699625cb2d352931e6d188b42ccb70f2c"
+    },
+    {
+      "path": "approach/pelvis_ang_vel.bin",
+      "bytes": 1200,
+      "sha256": "7709f9c4b484af5ae36103888c7a22cede81a38deacf6b252dd47eaa9ac0a00b"
+    },
+    {
+      "path": "approach/pelvis_lin_vel.bin",
+      "bytes": 1200,
+      "sha256": "33c614ab0ec5d1e104aea9f7cea663622297d9735a947b9ea5a10ae3dfe7a5e6"
+    },
+    {
+      "path": "approach/pelvis_quat.bin",
+      "bytes": 1600,
+      "sha256": "7aafc77536dfff60a98e9f1fe2988f52f0e9fe4a9b4f9d363b5cc6795fc8834b"
+    },
     {
       "path": "models/policy.manifest.json",
       "bytes": 9223,
@@ -31,6 +66,11 @@
       "path": "planner/planner-v7_1.json",
       "bytes": 1952,
       "sha256": "3809ba6bce9f46c90152efa08244fd26af553f12f2ebfe874da6601bdb33c64a"
+    },
+    {
+      "path": "planner/planner-v9_3_web.json",
+      "bytes": 2363,
+      "sha256": "9ac654308a45b5c6114225854d8d83035a3da1ef470774c282a08199120a4cce"
     },
     {
       "path": "references/contact.bin",

@@ -42,6 +42,7 @@ describe("browser planner contracts", () => {
     clips.observe({
       valid: true,
       blind: false,
+      reads: 3,
       poseOk: true,
       votes: 3,
       color: 4,
@@ -51,6 +52,30 @@ describe("browser planner contracts", () => {
     expect(clips.solved).toBe(true);
     clips.setTarget(0);
     expect(clips.solved).toBe(false);
+  });
+
+  it("exposes the active rung in the fixed RRF turn ladder", () => {
+    const clips = new Clips({} as PlannerTable, { ...config, pattern: "RRF" }, 5);
+    const observe = (color: number) => clips.observe({
+      valid: true,
+      blind: false,
+      reads: 3,
+      poseOk: false,
+      votes: 3,
+      color,
+      pose: null,
+      newest: readCube([0, 0, 0], [1, 0, 0, 0], [0.7, 0, 0.3048], [1, 0, 0, 0]),
+    });
+
+    expect(clips.expectedTurn).toBe("R");
+    observe(0);
+    expect(clips.expectedTurn).toBe("R");
+    observe(1);
+    expect(clips.expectedTurn).toBe("R");
+    observe(2);
+    expect(clips.expectedTurn).toBe("F");
+    observe(3);
+    expect(clips.expectedTurn).toBe("R");
   });
 
   it("flattens rotation matrices exactly like matrix[..., :2].reshape", () => {
