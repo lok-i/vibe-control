@@ -258,6 +258,41 @@ body {
   background: #fff;
 }
 
+.approach-section {
+  background: #fff;
+}
+
+.approach-container {
+  width: min(100%, 1400px);
+  max-width: 1400px !important;
+}
+
+.approach-figure {
+  margin: 2rem 0 0;
+}
+
+.approach-figure a,
+.approach-figure img {
+  display: block;
+  width: 100%;
+}
+
+.approach-figure a {
+  border-radius: 14px;
+}
+
+.approach-figure a:focus-visible {
+  outline: 3px solid rgba(32, 156, 238, 0.5);
+  outline-offset: 4px;
+}
+
+.approach-figure img {
+  height: auto;
+  border: 1px solid #dedede;
+  border-radius: 14px;
+  background: #f4f4f4;
+}
+
 .citation-block {
   overflow-x: auto;
   margin-top: 1.5rem;
