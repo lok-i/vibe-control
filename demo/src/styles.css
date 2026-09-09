@@ -147,7 +147,13 @@ button {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: radial-gradient(circle at 50% 40%, rgba(93, 94, 101, 0.82), rgba(42, 43, 47, 0.96));
+  background-color: #3f4045;
+  background-image:
+    linear-gradient(180deg, rgba(17, 18, 21, 0.46), rgba(17, 18, 21, 0.72)),
+    url("./assets/repose-preview.jpg");
+  background-position: center, center bottom;
+  background-repeat: no-repeat;
+  background-size: cover, 115% auto;
   color: #fff;
   text-align: center;
   transition: opacity 220ms ease;
@@ -167,10 +173,11 @@ button {
 }
 
 .boot h1 {
-  margin: 0;
+  margin: 0 0 20px;
   font-size: clamp(24px, 4vw, 40px);
   font-weight: 650;
   letter-spacing: -0.035em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72);
 }
 
 .boot p:not(.eyebrow) {
@@ -182,10 +189,14 @@ button {
 }
 
 .boot button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 999px;
   padding: 10px 18px;
   background: #fff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
   color: #202124;
   cursor: pointer;
   font-size: 13px;

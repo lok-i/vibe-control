@@ -42,6 +42,7 @@ jobs:
         run: |
           mkdir -p _site/demo
           cp index.html styles.css script.js _site/
+          cp -R static _site/static
           cp -R media _site/media
           cp -R demo/dist _site/demo/dist
           touch _site/.nojekyll

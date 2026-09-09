@@ -41,6 +41,7 @@ const elements = {
   attention: requireElement<HTMLCanvasElement>("#attention-canvas"),
   colors: requireElement<HTMLDivElement>("#color-buttons"),
   boot: requireElement<HTMLElement>("#boot"),
+  start: requireElement<HTMLButtonElement>("#start"),
   progress: requireElement<HTMLElement>("#boot-progress"),
   progressBar: requireElement<HTMLElement>("#boot-progress-bar"),
   error: requireElement<HTMLElement>("#error"),
@@ -173,6 +174,7 @@ function setProgress(fraction: number, _detail: string): void {
 function showError(error: unknown): void {
   console.error(error);
   stopped = true;
+  elements.boot.setAttribute("aria-busy", "false");
   elements.error.hidden = false;
   elements.error.textContent = error instanceof Error ? error.message : String(error);
   elements.boot.hidden = true;
@@ -219,6 +221,9 @@ function updateLadder(state: PlannerView): void {
 }
 
 async function start(): Promise<void> {
+  elements.start.disabled = true;
+  elements.start.textContent = "Loading…";
+  elements.boot.setAttribute("aria-busy", "true");
   try {
     const assets = await loadAssets(setProgress, plannerProfile);
     sim = await ReposeSim.create(assets.bundle, assets.policy, setProgress);
@@ -285,6 +290,7 @@ async function controlLoop(): Promise<void> {
   }
 }
 
+elements.start.addEventListener("click", () => { void start(); });
 elements.pause.addEventListener("click", () => setPaused(!paused));
 elements.reset.addEventListener("click", () => {
   if (!sim || !policy || !planner) return;
@@ -321,5 +327,3 @@ window.addEventListener("beforeunload", () => {
   viewer?.dispose();
   sim?.dispose();
 });
-
-void start();

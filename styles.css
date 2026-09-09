@@ -2,6 +2,19 @@ body {
   font-family: 'Noto Sans', sans-serif;
 }
 
+/* Keep the reading column stable even if framework styles are delayed. */
+body > .section {
+  padding-right: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+body > .section > .container.is-max-desktop {
+  width: 100%;
+  max-width: 960px !important;
+  margin-right: auto;
+  margin-left: auto;
+}
+
 .project-hero {
   position: relative;
   min-height: 100vh;
