@@ -52,10 +52,11 @@
             <div class="column has-text-centered">
               <div class="publication-links">
                 <span class="link-block">
-                  <span class="button is-normal is-rounded is-dark placeholder-button">
+                  <a href="./media/papers/vibe.pdf" target="_blank" rel="noopener"
+                    class="button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fa-solid fa-file-pdf"></i></span>
                     <span>Paper</span>
-                  </span>
+                  </a>
                 </span>
                 <span class="link-block">
                   <span class="button is-normal is-rounded is-dark placeholder-button">
@@ -85,6 +86,11 @@
 
   <section id="supplementary-video" class="section supplementary-video-section">
     <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-2">Overview Video</h2>
+        </div>
+      </div>
       <div class="publication-video">
         <iframe
           src="https://www.youtube.com/embed/aHO-7R-ZH4o?si=geNlDQjd-cNArM1o"
@@ -103,6 +109,10 @@
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
           <h2 class="title is-2">Interactive Demo: Repose Cube</h2>
+          <p class="demo-note">
+            <strong>Simple planner, learned controller:</strong>
+            a fixed rule-based planner selects motions; ViBe handles perceptive whole-body control.
+          </p>
         </div>
       </div>
       <iframe
@@ -145,9 +155,9 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered rollout-heading">
         <div class="column is-four-fifths">
-          <h2 class="title is-2">Simulation Rollouts</h2>
+          <h2 class="title is-2">Simulation Results</h2>
           <p class="section-copy">
-            Attention maps are shown as insets over their corresponding third-person rollouts.
+            Learnt attention maps are shown as insets over their corresponding third-person rollouts.
           </p>
         </div>
       </div>
@@ -252,7 +262,7 @@
   <section id="external-dynamics" class="section adaptation-section adaptation-section-alt">
     <div class="container is-max-desktop">
       <div class="has-text-centered">
-        <h2 class="title is-2">Adapt to External Dynamics</h2>
+        <h2 class="title is-2">Handle External Dynamics</h2>
       </div>
 
       <div class="rollout-carousel adaptation-carousel" role="region" aria-roledescription="carousel"

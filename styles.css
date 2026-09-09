@@ -495,6 +495,13 @@ body {
   margin-bottom: 1.5rem;
 }
 
+.demo-note {
+  margin: -0.75rem 0 0.5rem;
+  color: #737373;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .live-demo-frame {
   display: block;
   width: 100%;
