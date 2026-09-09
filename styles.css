@@ -238,11 +238,6 @@ body {
   cursor: default;
 }
 
-.overview-section {
-  padding-top: 1.5rem;
-  background: #f7f7f7;
-}
-
 .overview-copy,
 .section-copy {
   color: #4a4a4a;

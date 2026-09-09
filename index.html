@@ -98,21 +98,6 @@
     </div>
   </section>
 
-  <section id="overview" class="section overview-section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-2">TL;DR</h2>
-          <p class="overview-copy">
-            Post-training adaptation of humanoid whole-body trackers for perceptive control.<br>
-            Task-relevant feedback via a learnable cross-attention Extractor over pretrained visual tokens;
-            parameter-efficient fine-tuning via low-rank adapters.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="demo" class="section demo-section">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
@@ -133,8 +118,17 @@
 
   <section id="approach" class="section approach-section">
     <div class="container is-max-desktop">
-      <div class="has-text-centered">
-        <h2 class="title is-2">Approach</h2>
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-2">Approach</h2>
+          <p class="overview-copy">
+            <strong>TL;DR</strong><br>
+            Post-training humanoid whole-body trackers for perceptive control.<br>
+            Task-relevant feedback is learnt via cross-attention extractor
+            from pre-trained vision encoders and grafted with low-rank adapters for
+            parameter-efficient fine-tuning .
+          </p>
+        </div>
       </div>
       <figure class="approach-figure">
         <a href="./media/figures/approach.pdf" target="_blank" rel="noopener"
